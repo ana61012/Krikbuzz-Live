@@ -239,21 +239,23 @@ class Store:
     def predict(self, uid, inn, over, guess, game=None):
         with self.lock():
             s = self.state()
-            if (game is not None and game != s["game"]) or prediction_window(s) != {
-                "innings": inn,
-                "over": over,
-            }:
+            window = prediction_window(s)
+            target_game = window.get("game", s["game"])
+            if (game is not None and game != target_game) or (
+                window["innings"],
+                window["over"],
+            ) != (inn, over):
                 raise HTTPException(
                     409, "This over is locked. Choose the next open over."
                 )
             try:
                 self.sql(
                     "INSERT INTO predictions VALUES(?,?,?,?,?,NULL,NULL)",
-                    (uid, s["game"], inn, over, guess),
+                    (uid, target_game, inn, over, guess),
                 )
             except sqlite3.IntegrityError:
                 raise HTTPException(409, "You already predicted this over.")
-            return dict(game=s["game"], innings=inn, over=over, bucket=guess)
+            return dict(game=target_game, innings=inn, over=over, bucket=guess)
 
     def picks(self, uid):
         return [

@@ -463,7 +463,7 @@ async function refreshPicks() {
 function renderPick() {
   if (!data) return;
   const n = data.nextPrediction,
-    g = data.score.game,
+    g = n?.game ?? data.score.game,
     key = JSON.stringify([g, n]);
   if (pickKey !== key) {
     choice = "";
@@ -478,7 +478,11 @@ function renderPick() {
     ? "How many runs in <strong>over " +
       n.over +
       "</strong>" +
-      (n.innings !== data.score.innings ? " for India" : "") +
+      (g !== data.score.game
+        ? " of the next match"
+        : n.innings !== data.score.innings
+          ? " for India"
+          : "") +
       "?"
     : "Predictions reopen in the next match.";
   for (const b of all("[data-bucket]")) {

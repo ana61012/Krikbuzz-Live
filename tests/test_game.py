@@ -39,7 +39,7 @@ class Cricket(unittest.TestCase):
         self.assertEqual(
             (s["innings"], s["target"], s["runs"], s["ended"]), (2, 1, 1, True)
         )
-        self.assertIsNone(prediction_window(s))
+        self.assertEqual(prediction_window(s), dict(game=2, innings=1, over=1))
         s, e = deliver(s, random, "1")
         self.assertEqual((s["innings"], s["game"], s["seq"]), (1, 2, 12))
 
@@ -93,3 +93,23 @@ class Cricket(unittest.TestCase):
             db.advance(True)
             self.assertEqual(db.leaders()[0]["played"], 1)
             db.db.close()
+
+    def test_next_match_first_over(self):
+        db = Store(":memory:")
+        self.addCleanup(db.db.close)
+        uid = db.create("reader@example.org", "Reader", bytes(16), "unused")["id"]
+        for _ in range(300):
+            s, e = db.advance(True)
+            if e["ended"]:
+                break
+        self.assertEqual(s["innings"], 2)
+        p = db.predict(uid, 1, 1, "11+")
+        self.assertEqual(p["game"], 2)
+        db.advance(True)
+        with self.assertRaises(HTTPException):
+            db.predict(uid, 1, 1, "0-5")
+        for _ in range(100):
+            s, e = db.advance(True)
+            if e["overComplete"]:
+                break
+        self.assertEqual(db.picks(uid)[0]["points"], points("11+", e["overRuns"]))

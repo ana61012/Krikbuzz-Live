@@ -97,11 +97,11 @@ def card(s):
 
 def prediction_window(s):
     # A wide as the first delivery locks an over even with zero legal balls.
-    if s["ended"]:
-        return None if s["innings"] == 2 else {"innings": 2, "over": 1}
     n = len(s["overRuns"]) + 1
-    if n > 20:
-        return {"innings": 2, "over": 1} if s["innings"] == 1 else None
+    if s["ended"] or n > 20:
+        if s["innings"] == 1:
+            return {"innings": 2, "over": 1}
+        return {"game": s["game"] + 1, "innings": 1, "over": 1}
     return {"innings": s["innings"], "over": n}
 
 
