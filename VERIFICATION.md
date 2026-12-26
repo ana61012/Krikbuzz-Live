@@ -1,0 +1,16 @@
+# Verification record
+
+The following checks were performed locally during development. They describe this workspace and do not establish performance on a public host.
+
+| Check | Observed result |
+| --- | --- |
+| Clean Python 3.12 environment | Dependencies installed and 15 tests passed with unittest |
+| Simulator invariants | 12,000 deliveries with consistent totals, bowling figures, wickets, legal delivery limits and game transitions |
+| Single server | 50 sockets × 5 deliveries, 250/250 in order. Max observed timestamp-to-receipt 16.5 ms, max client spread 10.8 ms |
+| Two server processes with Redis | 25 clients per process, 250/250 deliveries. Max observed timestamp-to-receipt 20.5 ms, max spread 16.2 ms. A chat submitted on the first process arrived on the second |
+| Reconnect | Three missed deliveries and the next live delivery matched REST order in both probes |
+| Chromium | Signup, prediction, chat, leaderboard, grounded Q&A, offline reload and recovery passed. Layout checked at 320, 375, 390, 700, 822, 980 and 1280 CSS pixels |
+| Model adapter | Mocked success, invalid output, timeout, moderation, constrained commentary and a deliberately slow provider |
+| Push configuration | Generated a test key pair and verified the public key with the VAPID library |
+
+No real language provider, remote push delivery, microphone capture, Windows GUI, Docker engine, cloud hosting or public URL was exercised. YAML was parsed locally. The included workflow is ready for a GitHub run. The private local tests did not submit anything to a competition.
