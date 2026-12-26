@@ -1,9 +1,14 @@
-import asyncio, logging, os, json
+import asyncio
+import json
+import logging
+import os
 from contextlib import suppress
+
 from fastapi import WebSocketDisconnect
-from .store import encode
+
 from .game import prediction_window
 from .push import notify
+from .store import encode
 
 log = logging.getLogger("uvicorn.error")
 
@@ -44,7 +49,10 @@ class Hub:
         await self.ai.client.aclose()
 
     def send(self, payload):
-        packet = encode(payload)
+        packet = (
+            payload.get("seq") if payload["type"] == "ball" else None,
+            encode(payload),
+        )
         for q in list(self.peers):
             if q.full():
                 # A slow reader reconnects with its last acknowledged sequence.
@@ -172,8 +180,8 @@ class Hub:
                 if frame is None:
                     await ws.close(code=1013)
                     return
-                if '"type":"ball"' in frame:
-                    seq = json.loads(frame)["seq"]
+                seq, frame = frame
+                if seq is not None:
                     if seq <= cursor:
                         continue
                     cursor = seq

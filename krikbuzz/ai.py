@@ -1,24 +1,26 @@
 """The model can select facts and compose from vetted clauses. It cannot supply stats."""
 
 import asyncio
-import os
 import json
+import os
 import re
 import time
 import unicodedata
+
 import httpx
+
 from .game import card
 
 
 class Assistant:
     def __init__(self):
-        self.url = os.getenv(
-            "LLM_URL", "https://api.groq.com/openai/v1/chat/completions"
+        self.url = (
+            os.getenv("LLM_URL") or "https://api.groq.com/openai/v1/chat/completions"
         )
         self.key = os.getenv("LLM_API_KEY") or os.getenv("GROQ_API_KEY")
-        self.model = os.getenv("LLM_MODEL", "llama-3.1-8b-instant")
+        self.model = os.getenv("LLM_MODEL") or "llama-3.1-8b-instant"
         self.enabled = bool(self.key or os.getenv("LLM_URL"))
-        self.client = httpx.AsyncClient(timeout=4,trust_env=False)
+        self.client = httpx.AsyncClient(timeout=4, trust_env=False)
         self.slots = asyncio.Semaphore(8)
         self.retry = 0
         self.status = "ready" if self.enabled else "local rules"
@@ -73,11 +75,22 @@ class Assistant:
         return default, False
 
     async def comment(self, e):
-        options = lines(e)
+        calls = lines(e)
+        tails = {"0": "", "1": f" {e['team']} are {e['totalRuns']}/{e['wickets']}."}
+        if e["overComplete"]:
+            tails["2"] = f" That closes a {e['overRuns']}-run over."
+        elif e["outcome"] not in ("Wd", "Nb") and not e["ended"]:
+            tails["2"] = f" {e['overRuns']} off the over so far."
+        if e["result"]:
+            tails["3"] = " " + e["result"] + "."
+        # Constrained generation: grammar is one call + zero or one verified follow-up.
+        grammar = {
+            a + b: call + tail for a, call in calls.items() for b, tail in tails.items()
+        }
         key, used = await self.choose(
-            "Write a cricket call by picking the most apt line for this delivery. Only use the supplied facts.",
+            "Compose concise cricket commentary. Choose one opening letter and one closing digit. Prefer context at over end, on a wicket or a result. Join the two keys without spaces.",
             dict(
-                ball={
+                delivery={
                     k: e[k]
                     for k in (
                         "batter",
@@ -88,13 +101,14 @@ class Assistant:
                         "freeHit",
                     )
                 },
-                lines=options,
+                openings=calls,
+                endings=tails,
             ),
-            options,
-            "a",
+            grammar,
+            "a0",
             2.2,
         )
-        return options[key], used
+        return grammar[key], used
 
     async def moderate(self, text):
         if abusive(text):

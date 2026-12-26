@@ -139,6 +139,9 @@ def deliver(s, rng: Random, forced=None):
     bat = s["batting"].setdefault(
         batter, dict(runs=0, balls=0, fours=0, sixes=0, out=False)
     )
+    s["batting"].setdefault(
+        TEAMS[s["team"]][s["other"]], dict(runs=0, balls=0, fours=0, sixes=0, out=False)
+    )
     bat["runs"] += runs if legal else 0
     bat["balls"] += int(outcome != "Wd")
     bat["fours"] += int(outcome == "4")
@@ -165,9 +168,13 @@ def deliver(s, rng: Random, forced=None):
     if s["ended"] and s["innings"] == 2:
         margin = s["target"] - 1 - s["runs"]
         s["result"] = (
-            f"India won by {10 - s['wickets']} wicket(s)"
+            f"India won by {10 - s['wickets']} wicket{'s' if s['wickets'] != 9 else ''}"
             if chase
-            else (f"Australia won by {margin} run(s)" if margin else "Match tied")
+            else (
+                f"Australia won by {margin} run{'s' if margin != 1 else ''}"
+                if margin
+                else "Match tied"
+            )
         )
     e = {
         k: s[k]

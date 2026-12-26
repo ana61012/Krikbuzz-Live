@@ -1,9 +1,18 @@
-import os, sqlite3, time, json, secrets, hashlib, random, hmac
-from pathlib import Path
+import hashlib
+import hmac
+import json
+import os
+import random
+import secrets
+import sqlite3
+import time
 from contextlib import contextmanager
+from pathlib import Path
+
 from fastapi import HTTPException
-from .game import deliver, start, prediction_window, points
-from .ai import lines, highlights
+
+from .ai import highlights, lines
+from .game import deliver, points, prediction_window, start
 
 
 def password_hash(pw, salt):

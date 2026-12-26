@@ -240,13 +240,13 @@ button[aria-pressed="true"] {
   background:
     linear-gradient(
       90deg,
-      #000b2190,
+      #000b2170,
       transparent 33%,
       transparent 67%,
-      #000b2190
+      #000b2170
     ),
-    linear-gradient(#03122655, #06112050 58%, #051321a6 89%, #031122aa),
-    url("/ground.webp") center 58% / cover;
+    linear-gradient(#03122680, #06112050 58%, #05132191 89%, #03112299),
+    url("/ground.webp") center 54% / 100% 115%;
   padding: 21px 28px 22px;
 }
 .meta,

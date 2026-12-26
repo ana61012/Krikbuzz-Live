@@ -1,7 +1,11 @@
 """Opt-in remote Web Push. Send only to recognized browser push services."""
 
-import asyncio, os, json, re
+import asyncio
+import json
+import os
+import re
 from urllib.parse import urlsplit
+
 from fastapi import HTTPException
 
 
@@ -44,7 +48,7 @@ def subscribe(db, sub):
 async def notify(store, b):
     if not public_key():
         return
-    from pywebpush import webpush, WebPushException
+    from pywebpush import WebPushException, webpush
 
     rows = store.sql("SELECT data FROM subscriptions").fetchall()
     payload = json.dumps(

@@ -1,17 +1,22 @@
-import asyncio, secrets, os, hmac
+import asyncio
+import hmac
+import os
+import secrets
 from contextlib import asynccontextmanager
 from pathlib import Path
-from typing import Literal, Annotated
+from typing import Annotated, Literal
+
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException, Request, WebSocket, Depends, Query
+from fastapi import Depends, FastAPI, HTTPException, Query, Request, WebSocket
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field, ConfigDict
-from .game import prediction_window
-from .store import Store, password_hash, digest
+from pydantic import BaseModel, ConfigDict, Field
+
 from .ai import Assistant, abusive
+from .game import prediction_window
 from .live import Hub
-from .push import subscribe, public_key
+from .push import public_key, subscribe
+from .store import Store, digest, password_hash
 
 load_dotenv()
 
@@ -212,6 +217,7 @@ async def messages():
 
 @app.post(base + "/chat")
 async def send(body: Chat, user: User):
+    db.limit("moderate:" + str(user["id"]), 12)
     if not await ai.moderate(body.text):
         raise HTTPException(422, "Keep it friendly. This message was blocked.")
     event = db.add_chat(user, body.text)
