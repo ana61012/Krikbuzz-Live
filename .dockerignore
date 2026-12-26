@@ -1,0 +1,8 @@
+*
+!krikbuzz/
+!krikbuzz/*.py
+!scripts/
+!scripts/*.py
+!web/
+!web/*
+!requirements.txt
