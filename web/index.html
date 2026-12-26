@@ -9,7 +9,10 @@
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="stylesheet" href="/style.css" />
     <link rel="preload" href="/ground.webp" as="image" />
+    <link rel="stylesheet" href="/replay.css" />
+    <script defer src="/recap.js"></script>
     <script defer src="/app.js"></script>
+    <script defer src="/replay.js"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to match</a>
@@ -63,8 +66,22 @@
         <div class="strip">
           <div id="rates"></div>
           <div id="over"></div>
+          <button id="rewind" disabled aria-haspopup="dialog">
+            <i data-icon="rewind"></i>Catch me up<span
+              hidden
+              id="missedCount"
+            ></span>
+          </button>
         </div>
       </section>
+      <div id="welcomeBack" hidden>
+        <button id="openMissed">
+          <i data-icon="rewind"></i><span id="missedLabel"></span
+          ><i data-icon="chevron-right"></i></button
+        ><button class="icon" id="dismissGap" aria-label="Dismiss recap">
+          <i data-icon="x"></i>
+        </button>
+      </div>
       <div class="layout">
         <section class="panel centre">
           <div class="tabs" aria-label="Match views">
@@ -158,6 +175,23 @@
         </button>
       </div>
       <div id="content"></div>
+    </dialog>
+    <dialog id="replay" aria-labelledby="replayTitle">
+      <div class="panelhead">
+        <h2 id="replayTitle"><i data-icon="rewind"></i>Catch me up</h2>
+        <button id="closeReplay" aria-label="Close replay" class="icon">
+          <i data-icon="x"></i>
+        </button>
+      </div>
+      <div id="windows" aria-label="Replay window"></div>
+      <div id="story"></div>
+      <div class="replayFoot">
+        <button id="shareReplay">
+          <i data-icon="link"></i>Copy replay link
+        </button>
+        <button id="backLive" class="dark">Back to live</button>
+      </div>
+      <div id="replayStatus" role="status"></div>
     </dialog>
     <div id="toast" role="status" hidden></div>
   </body>

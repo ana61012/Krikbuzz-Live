@@ -1,0 +1,436 @@
+.strip {
+  gap: 14px;
+}
+#over {
+  margin-left: auto;
+}
+#rewind {
+  flex-shrink: 0;
+  background: #ffffff12;
+  border: 1px solid #ffffff45;
+  font-size: 13px;
+  border-radius: 9px;
+  height: 36px;
+  padding: 0 14px;
+  color: white;
+  margin-left: 12px;
+}
+#rewind:hover {
+  background: #ffffff29;
+}
+#rewind svg {
+  width: 17px;
+}
+#missedCount {
+  background: var(--red);
+  padding: 0 6px;
+  border-radius: 20px;
+  min-width: 20px;
+}
+#welcomeBack {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #fff6e4;
+  color: #784311;
+  border: 1px solid #f4dbaf;
+  border-radius: 13px;
+  padding: 7px 13px;
+  margin-top: 15px;
+}
+#openMissed {
+  font-size: 13px;
+  text-align: left;
+}
+#replay {
+  width: min(542px, 94%);
+  padding: 20px 24px;
+  max-height: 94dvh;
+}
+#replay h2 {
+  font-size: 21px;
+}
+#replay .panelhead {
+  margin-bottom: 14px;
+}
+#rewind,
+#openMissed,
+#windows button,
+#shareReplay,
+#backLive {
+  white-space: nowrap;
+}
+#openMissed {
+  white-space: normal;
+}
+#replay button {
+  transition:
+    color 0.15s,
+    background 0.15s;
+}
+#replay button:focus-visible {
+  outline-offset: 0;
+}
+#clipPages,
+.replayFoot,
+.scrubHead,
+.clipHead,
+.teamChange,
+.voiceRow,
+#windows,
+.rewards {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#clipPages,
+.replayFoot,
+.clipHead {
+  justify-content: space-between;
+}
+#windows {
+  gap: 3px;
+  padding: 4px;
+  background: #eff1f5;
+  border-radius: 10px;
+  margin: 0 0 14px;
+}
+#windows button {
+  font-size: 12px;
+  flex: 1;
+  padding: 7px 5px;
+  border-radius: 7px;
+  color: #535c6e;
+}
+#windows button[aria-pressed="true"] {
+  background: white;
+  color: var(--ink);
+  box-shadow: 0 1px 4px #1623471c;
+}
+#clipPages {
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+.recapScore {
+  padding: 14px 18px 13px;
+  border-radius: 12px;
+  color: white;
+  background:
+    linear-gradient(90deg, #0e1a2dfa, #0d182caa),
+    url(/ground.webp) center 68% / cover;
+}
+.teamChange > span {
+  font-size: 13px;
+  font-weight: 750;
+  color: #ebf0f9;
+}
+.teamChange > div {
+  font: 700 30px/1.14 Barlow;
+  color: #d2d8e0;
+}
+.teamChange div span {
+  font: 500 19px Inter;
+  color: #ff9b9b;
+}
+.teamChange div b {
+  color: white;
+}
+.teamChange small {
+  font-size: 11px;
+  color: #d1d8e6;
+  margin-left: auto;
+}
+#storyLine {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.55;
+  margin: 7px 0 12px;
+}
+.voiceRow button {
+  gap: 6px;
+  border-radius: 7px;
+  padding: 5px 11px;
+  background: #ffffff1e;
+  border: 1px solid #ffffff30;
+  font-size: 12px;
+  min-height: 30px;
+}
+.voiceRow button:hover {
+  background: #ffffff32;
+  color: white;
+}
+.voiceRow svg {
+  width: 16px;
+  height: 16px;
+}
+.rewards {
+  background: #ecf9f2;
+  color: #046145;
+  border-radius: 10px;
+  font-size: 12px;
+  padding: 9px 12px;
+  margin-top: 10px;
+}
+.rewards b {
+  white-space: nowrap;
+}
+.offlineClip {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted);
+}
+.clipHead {
+  margin: 15px 0 5px;
+}
+.clipHead h3 {
+  margin: 0;
+}
+.clipHead span,
+#frame {
+  font-size: 12px;
+  color: var(--muted);
+}
+#moments button {
+  display: grid;
+  grid-template-columns: 32px 28px minmax(0, 1fr) 16px;
+  gap: 9px;
+  text-align: left;
+  align-items: center;
+  width: 100%;
+  font-size: 13px;
+  line-height: 1.4;
+  padding: 8px 6px;
+  border-radius: 8px;
+  font-weight: 500;
+}
+#moments button b {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+#moments button[aria-pressed="true"],
+#moments button:hover {
+  background: #fff1f1;
+  color: #991b2a;
+}
+#moments .chip {
+  width: 27px;
+  height: 27px;
+  font-size: 12px;
+  border-radius: 7px;
+}
+#moments svg {
+  width: 16px;
+  color: #8991a0;
+}
+#playback {
+  margin: 12px 0 16px;
+  background: #f6f7f9;
+  border-radius: 12px;
+  padding: 12px 15px;
+}
+#frameScore {
+  margin-left: auto;
+  font-size: 14px;
+}
+#play {
+  background: var(--ink);
+  color: white;
+  width: 30px;
+  height: 30px;
+}
+#play svg {
+  width: 14px;
+  height: 14px;
+}
+.track {
+  position: relative;
+  margin: 10px 0 8px;
+}
+.bars {
+  display: flex;
+  align-items: end;
+  gap: 3px;
+  height: 36px;
+  padding: 0 4px;
+}
+.bars i {
+  flex: 1;
+  border-radius: 3px 3px 0 0;
+  min-width: 0;
+  background: #8494b2;
+}
+.bars [data-outcome="4"] {
+  background: #159971;
+}
+.bars [data-outcome="6"] {
+  background: #7e50c9;
+}
+.bars [data-outcome="W"] {
+  background: var(--red);
+}
+.bars i.future {
+  opacity: 0.25;
+}
+.bars i.now {
+  box-shadow: 0 2px 0 var(--ink);
+}
+#scrub {
+  display: block;
+  accent-color: var(--red);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  background: transparent;
+  height: 21px;
+}
+#playText {
+  min-height: 56px;
+  font-size: 12px;
+  color: #4f5968;
+}
+#playText b {
+  color: var(--ink);
+  font-weight: 650;
+}
+.replayFoot button {
+  font-size: 13px;
+}
+#replayStatus:not(:empty) {
+  font-size: 12px;
+  text-align: center;
+  color: var(--muted);
+  margin-top: 10px;
+}
+@media (max-width: 830px) {
+  .strip {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 16px;
+  }
+  #over {
+    grid-row: 2;
+    grid-column: 1/-1;
+    justify-content: center;
+    margin: 0;
+  }
+  #rewind {
+    height: 33px;
+    font-size: 12px;
+    padding: 0 9px;
+    gap: 5px;
+    margin: 0;
+  }
+  #rates {
+    justify-content: flex-start;
+    gap: 5px;
+  }
+  #rates em {
+    margin: 0 3px;
+  }
+}
+@media (max-width: 520px) {
+  #replay {
+    padding: 14px 15px;
+    border-radius: 14px;
+  }
+  #replay .panelhead {
+    margin-bottom: 10px;
+  }
+  #windows {
+    margin-bottom: 10px;
+  }
+  #windows button {
+    font-size: 11px;
+    padding: 7px 2px;
+  }
+  .recapScore {
+    padding: 12px;
+  }
+  .teamChange {
+    gap: 6px;
+  }
+  .teamChange > div {
+    font-size: 25px;
+  }
+  .teamChange small {
+    font-size: 10px;
+  }
+  #storyLine {
+    font-size: 13px;
+  }
+  #moments button {
+    font-size: 12px;
+    padding: 7px 3px;
+    gap: 6px;
+  }
+  #playback {
+    padding: 11px;
+    margin: 9px 0 12px;
+  }
+  .replayFoot button {
+    font-size: 12px;
+    padding: 0 4px;
+  }
+  #backLive {
+    padding: 0 12px;
+  }
+}
+@media (max-width: 380px) {
+  .strip {
+    padding: 10px 8px;
+    gap: 6px;
+  }
+  #rates {
+    font-size: 11px;
+    gap: 4px;
+  }
+  #rates em {
+    display: none;
+  }
+  #rewind {
+    font-size: 11px;
+    padding: 0 6px;
+  }
+  #replay {
+    padding: 12px;
+  }
+  .teamChange > div {
+    font-size: 22px;
+  }
+  .teamChange small {
+    max-width: 76px;
+    text-align: right;
+  }
+  .replayFoot {
+    gap: 4px;
+  }
+  #backLive {
+    padding: 0 7px;
+  }
+  #frame,
+  #frameScore {
+    font-size: 11px;
+  }
+  #shareReplay svg {
+    display: none;
+  }
+}
+
+.required {
+  font-size: 12px;
+  color: #e2e9f5;
+  margin-top: 6px;
+}
+.required b {
+  margin-left: 5px;
+  color: white;
+  font-variant-numeric: tabular-nums;
+}
+
+#windows {
+  flex-wrap: wrap;
+}

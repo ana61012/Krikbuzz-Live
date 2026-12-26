@@ -119,6 +119,7 @@ async function connect() {
         ready = true;
         if (old) install(fresh);
         status(true);
+        window.dispatchEvent(new CustomEvent("caught-up",{detail:{old,seq}}));
         renderPick();
       }
     }
@@ -153,6 +154,7 @@ async function connect() {
         data.over = e.over;
         data.nextPrediction = nextPrediction;
         data.balls.push(ball);
+        window.dispatchEvent(new Event("score-advanced"));
         save("lastGame", { ...data, chat: [], leaderboard: [] });
         if (e.wicket && alerts === "local") wicket(e);
         render();
