@@ -2,6 +2,14 @@
 
 Follow a simulated India vs Australia T20, call the next over, and compare picks with other fans. The browser and API share one origin. Python 3.12, FastAPI, native WebSockets and SQLite run the core app. There is no JavaScript build step.
 
+## Try Catch me up
+
+Click **Catch me up** below the score. Select the last 12, 30 or 60 deliveries. The recap shows the score change, required run rate during a chase, three key moments when available and any of your predictions that settled during the window. Tap a moment to inspect its exact ball, drag the timeline or press play. The feed keeps running behind the replay. **Back to live** shows the number of new deliveries since opening.
+
+Switch away for 15–20 seconds, then return. A banner offers a recap of the deliveries you missed. A disconnect or reload also works. Long gaps can be browsed in pages of 60. **हिन्दी / English** switches the written summary. **Listen** uses available browser voices. On a device without a suitable voice, use the text. Replay and summaries require no model key.
+
+**Copy replay link** shares that delivery range on the same server. Each viewer sees their own points. Localhost links only work on the machine running the app. Offline replays require the entire requested window to be present in the cached game and omit private points. The replay is a reconstruction from scoring data. It contains no broadcast footage.
+
 ## Run on Windows
 
 Extract the entire ZIP. With Python 3.12 installed, double-click **Start-Windows.cmd**. It creates a virtual environment, installs dependencies and starts the app at [localhost](http://127.0.0.1:8000). Keep that terminal open. Press Ctrl+C to stop. The first install needs internet access.
@@ -65,6 +73,8 @@ python -m unittest discover -v
 python scripts/probe.py http://127.0.0.1:8000
 ```
 
+For recap logic, run `node --test tests/recap.test.js` with Node 22 or newer. Node is only needed for these developer tests. For the new UI checks, use `python scripts/replay_check.py` with the Playwright setup below.
+
 The first command uses isolated databases and mock providers. The second needs a running app. It opens 50 clients, checks 250 deliveries and compares reconnect replay with REST. Pass a second base URL to distribute clients between two server processes using the same SQLite file and Redis channel. Wall-clock latency requires synchronized clocks.
 
 For the optional Chromium test, install Playwright using `python -m pip install playwright` and `python -m playwright install chromium`. Run `python scripts/browser_check.py` on a fresh disposable local server. It creates an account, posts and predicts. For public verification, use the read-only probe with the actual HTTPS address.
@@ -84,6 +94,7 @@ Interactive docs are at [/docs](http://127.0.0.1:8000/docs). Use JSON bodies. Th
 | GET /api/matches | matches array including the sequence and nextPrediction |
 | GET M | Snapshot with score, current game's deliveries, chat, leaderboard, summary and AI status |
 | GET M/balls?since=183 | balls array, ascending, strictly after the cursor |
+| GET M/replay?since=130&until=160 | Up to 60 deliveries in (since, until] and the authenticated viewer’s settled picks, if any |
 | WS /ws?matchId=demo&since=183 | Replay followed by live events. Omit since for live events only. |
 | POST M/predictions | Authenticated. Send innings, over, bucket. Optionally include game to reject stale submissions. |
 | GET M/predictions | Authenticated personal picks and points |

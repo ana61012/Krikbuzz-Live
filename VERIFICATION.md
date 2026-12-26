@@ -14,3 +14,11 @@ The following checks were performed locally during development. They describe th
 | Push configuration | Generated a test key pair and verified the public key with the VAPID library |
 
 No real language provider, remote push delivery, microphone capture, Windows GUI, Docker engine, cloud hosting or public URL was exercised. YAML was parsed locally. The included workflow is ready for a GitHub run. The private local tests did not submit anything to a competition.
+
+## Catch me up release
+
+- 18 Python tests passed, including replay range validation, separation of accounts and an innings transition.
+- Four Node tests passed for the recap engine, including repeated ball labels, chase rates, match rollover, key moments, points and incomplete history.
+- Chromium checks passed for bilingual text, highlight selection, keyboard scrubbing, timed playback, copy link in a second profile, offline replay, exactly matched reconnect windows, paging across a long gap and seven viewport widths from 320 to 1280 pixels.
+- The 50-client local probe ran alongside the new replay browser test. All 250 deliveries arrived, with 13.0 ms maximum observed server-to-client delay and 10.1 ms maximum spread. REST agreed with the reconnect probe.
+- Text-to-speech depends on a compatible device voice. Audible playback and public deployment were not verified.

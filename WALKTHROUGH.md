@@ -1,5 +1,15 @@
 # Demonstration and interview guide
 
+## Open with a 30-second demo
+
+“Imagine the metro goes underground with India chasing. When the connection comes back, the first thing I want to know is what changed.”
+
+1. Leave the match tab for 15 seconds while showing the architecture or the second browser window. Return and tap **You missed … deliveries**.
+2. Show the before-and-after score and chase equation. Tap the most interesting delivery. Switch the recap into Hindi. Use Listen if the device has a suitable voice.
+3. Point out the new live-ball count while playback is paused. Copy the replay link into a separate browser profile. It opens the same moment without sharing a login or prediction history.
+
+If the brief absence produces a quiet passage, choose **Last 60** for a wider sample. Explain that highlight selection and recap numbers are deterministic. Only the match commentary may be model-assisted.
+
 ## Five-minute demo
 
 | Time | Action | Explain |

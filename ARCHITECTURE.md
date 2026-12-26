@@ -14,6 +14,14 @@ A client has applied sequence 417. By the time it reconnects, the database has r
 
 The browser caches the last score and cursor together. It fetches a snapshot on reconnect, verifies sequence continuity through the snapshot and renders the recovered score. Each subsequent live ball includes current state. Any gap leads to a fresh connection. Only frames whose type is **ball** advance the cursor. Other frame types are **commentary**, **summary**, **chat** and **leaderboard**. A replayed ball may omit the full live snapshot, but always carries its score. The page shows the current game's history. REST retains previous games under the same monotonic cursor.
 
+## Catch me up
+
+The browser tracks what the fan last saw separately from the latest received ball. The page visibility event captures a per-tab sequence before the tab is hidden. A reconnect compares the previous cursor with the new snapshot. The most recent absence becomes a fixed interval. The recap reads it without touching the simulator or replaying the picks. Later live packets advance the main scoreboard and update a count on the return button.
+
+A link such as `/#replay=130-160` represents deliveries 131 through 160. The browser requests up to 60 committed rows at once from the indexed balls table. Both bounds must be valid. For each completed over, the backend can look up a settled prediction with the authenticated ID and the game, innings and over from that delivery. The URL carries no account, token or points. Replay responses use no-store. The offline view uses the existing public score snapshot and omits personal settlements.
+
+The local recap engine checks continuity and partitions deliveries by game and innings. It subtracts the first delivery's runs, wicket and legal-ball contribution from its post-ball state to recover the starting score. During a chase it recomputes the required rate before and after the window. Results and innings changes come first in highlight selection, followed by wickets, sixes and fours. Ties favour the latest delivery. The three selected moments are then displayed in chronological order. The rule ranks events by type and recency. English and Hindi recap text uses the same recorded values and can be read aloud via browser speech synthesis.
+
 ## Cricket and picks
 
 A game has two innings of up to 120 legal balls. Australia bats first. India chases one more than the first total. Ten wickets, 120 legal deliveries or reaching the target ends an innings. The current implementation models a subset of cricket with singles, doubles, triples, boundaries, dots, bowler wickets, one-run wides and no-balls. A no-ball leaves the next legal delivery a free hit. No byes, run-outs, interruptions, super overs or simultaneous extras and bat runs are generated.
