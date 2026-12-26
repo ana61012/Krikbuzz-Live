@@ -19,3 +19,7 @@ services:
         sync: false
       - key: LLM_MODEL
         sync: false
+      - key: LLM_URL
+        sync: false
+              
+        
