@@ -18,7 +18,7 @@ class Assistant:
         self.key = os.getenv("LLM_API_KEY") or os.getenv("GROQ_API_KEY")
         self.model = os.getenv("LLM_MODEL", "llama-3.1-8b-instant")
         self.enabled = bool(self.key or os.getenv("LLM_URL"))
-        self.client = httpx.AsyncClient(timeout=4)
+        self.client = httpx.AsyncClient(timeout=4,trust_env=False)
         self.slots = asyncio.Semaphore(8)
         self.retry = 0
         self.status = "ready" if self.enabled else "local rules"
