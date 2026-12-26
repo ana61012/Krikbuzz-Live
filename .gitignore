@@ -1,0 +1,10 @@
+.env
+.venv/
+data/
+*.db*
+__pycache__/
+.ruff_cache/
+.codex/
+*.pem
+.DS_Store
+*.log
