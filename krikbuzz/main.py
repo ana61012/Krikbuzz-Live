@@ -185,6 +185,35 @@ async def balls(since: Since = 0):
     return {"balls": db.history(since)}
 
 
+@app.get(base + "/replay")
+async def replay(
+    since: Since,
+    until: Since,
+    auth: HTTPAuthorizationCredentials | None = Depends(bearer),
+):
+    """One bounded page of exact deliveries. Personal picks use the caller's token only."""
+    if not 1 <= until - since <= 60:
+        raise HTTPException(422, "Select between 1 and 60 deliveries.")
+    rows = db.history(since, until)
+    if len(rows) != until - since:
+        raise HTTPException(404, "This replay is unavailable on this server.")
+    settled = []
+    if auth:
+        uid = db.user(token(auth))["id"]
+        for e in rows:
+            if not (e["overComplete"] or e["ended"]):
+                continue
+            pick = db.sql(
+                "SELECT bucket,actual,points FROM predictions WHERE user=? AND game=? AND innings=? AND over=? AND points IS NOT NULL",
+                (uid, e["game"], e["innings"], e["over"]),
+            ).fetchone()
+            if pick:
+                settled.append(
+                    dict(seq=e["seq"], team=e["team"], over=e["over"], **dict(pick))
+                )
+    return {"since": since, "until": until, "balls": rows, "settled": settled}
+
+
 @app.websocket("/ws")
 async def websocket(ws: WebSocket, matchId: str = "demo", since: Since | None = None):
     if matchId != "demo" or (since is not None and since < 0):
