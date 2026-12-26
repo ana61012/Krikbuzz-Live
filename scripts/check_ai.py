@@ -19,17 +19,15 @@ async def check():
         answer, qa = await ai.answer("Who is the top scorer?", state)
         line, call = await ai.comment(db.history(182)[0])
         summary, recap = await ai.summary(state)
-        moderation, accepted = await ai.choose(
-            "Classify sports chat as allow or block.",
-            {"message": "Great shot!"},
-            ["allow", "block"],
-            "block",
-            1.7,
-        )
+        moderation, accepted = await ai.moderation_decision("Great shot!")
         print("Q&A:", qa, answer)
         print("Commentary:", call, line)
         print("Summary:", recap, summary)
-        print("Moderation:", accepted, moderation)
+        print(
+            "Moderation:",
+            accepted,
+            moderation if accepted else "local fallback (no model verdict)",
+        )
         if not all(
             (
                 qa,

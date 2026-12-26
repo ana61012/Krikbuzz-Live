@@ -22,3 +22,10 @@ No real language provider, remote push delivery, microphone capture, Windows GUI
 - Chromium checks passed for bilingual text, highlight selection, keyboard scrubbing, timed playback, copy link in a second profile, offline replay, exactly matched reconnect windows, paging across a long gap and seven viewport widths from 320 to 1280 pixels.
 - The 50-client local probe ran alongside the new replay browser test. All 250 deliveries arrived, with 13.0 ms maximum observed server-to-client delay and 10.1 ms maximum spread. REST agreed with the reconnect probe.
 - Text-to-speech depends on a compatible device voice. Audible playback and public deployment were not verified.
+
+## React migration
+
+- 23 Python tests passed locally, including a mock moderation response slower than the old 1.7-second limit. Real provider response times depend on the account and network.
+- Nine JavaScript tests passed for match state, recovery and replay.
+- Chromium passed both browser suites, including fan interactions, seven viewport widths, offline reload, reconnect, bilingual playback and replay links.
+- One local FastAPI server delivered five consecutive balls to each of 50 sockets. All 250 arrived in order. Maximum observed timestamp-to-receipt delay was 49.8 ms and maximum client spread was 23.7 ms. The three missed balls and next live delivery matched REST. These measurements cover localhost only.

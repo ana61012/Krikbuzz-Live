@@ -1,9 +1,7 @@
-const version = "krikbuzz-v2";
+const version = "krikbuzz-react-v3";
 const shell = [
   "/",
   "/app.js",
-  "/recap.js",
-  "/replay.js",
   "/replay.css",
   "/style.css",
   "/inter.woff2",

@@ -98,3 +98,80 @@ class Grounding(unittest.IsolatedAsyncioTestCase):
             (await self.ai.answer("What is the score?", self.state))[0],
             answers(self.state)["score"],
         )
+
+    async def test_commentary_formats_and_safe_rejections(self):
+        for text in [
+            "B 1",
+            "`b1`",
+            '```json\n{"choice":"b1"}\n```',
+            "option: B1.",
+            "One more for Varma. IND are 80/3.",
+        ]:
+            await self.provider(lambda req, text=text: self.response(text))
+            self.assertEqual(
+                await self.ai.comment(self.ball),
+                ("One more for Varma. IND are 80/3.", True),
+            )
+        for text in [
+            "b1 or c0",
+            "b1 and 999 invented runs",
+            "One more for Varma. IND are 990/3.",
+            None,
+            "a3",
+        ]:
+            await self.provider(lambda req, text=text: self.response(text))
+            with self.assertLogs("krikbuzz.ai", level="WARNING") as recorded:
+                line, used = await self.ai.comment(self.ball)
+            self.assertFalse(used)
+            self.assertEqual(line, "Varma picks up a single.")
+            self.assertIn("no valid choice", recorded.output[0])
+
+    async def test_provider_status_and_privacy(self):
+        secret = "private-test-secret"
+        self.ai.key = secret
+        self.ai.url = "https://example.test/chat?token=" + secret
+        await self.provider(lambda req: httpx.Response(429, text=secret))
+        with self.assertLogs("krikbuzz.ai", level="WARNING") as recorded:
+            self.assertFalse((await self.ai.comment(self.ball))[1])
+        self.assertIn("HTTP 429", recorded.output[0])
+        self.assertNotIn(secret, recorded.output[0])
+
+    async def test_delayed_commentary(self):
+        async def delayed(req):
+            self.assertEqual(req.extensions["timeout"]["read"], 6)
+            await asyncio.sleep(2.35)
+            return self.response("b1")
+
+        await self.provider(delayed)
+        self.assertTrue((await self.ai.comment(self.ball))[1])
+
+    async def test_timeout_diagnostic(self):
+        def delayed(req):
+            raise httpx.ReadTimeout("never log this secret")
+
+        await self.provider(delayed)
+        with self.assertLogs("krikbuzz.ai", level="WARNING") as recorded:
+            self.assertFalse((await self.ai.comment(self.ball))[1])
+        self.assertIn("timeout", recorded.output[0])
+        self.assertNotIn("secret", recorded.output[0])
+
+    async def test_live_moderation_and_probe_share_the_same_deadline(self):
+        async def slow_allow(req):
+            self.assertEqual(req.extensions["timeout"]["read"], 6)
+            await asyncio.sleep(1.85)
+            return self.response("allow")
+
+        await self.provider(slow_allow)
+        self.assertEqual(
+            await self.ai.moderation_decision("Great shot!"), ("allow", True)
+        )
+        self.assertEqual(
+            await self.ai.moderation_decision("You idiot"), ("block", False)
+        )
+        await self.provider(lambda req: self.response("block"))
+        self.assertFalse(await self.ai.moderate("provider should reject this"))
+        await self.provider(lambda req: httpx.Response(429))
+        with self.assertLogs("krikbuzz.ai", level="WARNING"):
+            self.assertEqual(
+                await self.ai.moderation_decision("Great shot!"), ("allow", False)
+            )

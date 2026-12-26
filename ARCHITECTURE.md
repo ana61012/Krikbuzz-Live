@@ -1,5 +1,11 @@
 # Architecture
 
+## React client
+
+FastAPI serves a single HTML root and the local React bundle. The application in `frontend/src/main.jsx` owns the active tab and dialogs. The `useLiveMatch` hook in `hooks.js` owns the WebSocket, reconnection timer, visibility listeners and pending snapshot request. Each connection attempt has an ID, so stale callbacks cannot overwrite the next connection. Cleanup closes the socket and cancels pending work.
+
+The pure reducer in `match.mjs` ignores duplicate balls and checks for gaps. A commentary event changes the text for the matching sequence while the score stays fixed. Chat drafts and replay position belong to their own components, so score updates leave them intact. Replay uses the same public score data and the tested functions in `web/recap.js`, bundled at build time. The service worker caches the built bundle and static assets for offline use.
+
 ## Route of a delivery
 
 1. The FastAPI lifespan creates a local Store and a Hub per process. Every 100 ms the clock checks the saved timestamp. When 2.5 seconds have elapsed it enters SQLite's immediate write transaction and checks again. Only the winner advances the simulator. Manual admin ticks use the same lock and reset the timer.
@@ -36,7 +42,7 @@ Passwords use scrypt and independent random salts. The server stores a digest of
 
 The browser stores the session on the current origin. An XSS vulnerability could expose it. The app escapes user content, uses a restrictive script policy and serves assets locally. A production version should add a stronger account lifecycle, abuse monitoring and a dedicated session policy. Never log authorization headers or request bodies.
 
-A cheap local filter rejects known abusive patterns before the model runs. A second classifier checks context when configured. A transaction counts accepted messages within the rolling ten seconds before inserting a new message, across workers. The sixth returns 429. A separate attempt limit protects the classifier. Rules can miss abuse and block legitimate messages. A model outage degrades to the rules, so evaluate moderation quality before wider release.
+A cheap local filter rejects known abusive patterns before the model runs. A second classifier checks context when configured. Both live chat and the provider check use the same moderation decision with a six-second deadline. The check reports whether the model returned a valid choice separately from the decision itself. A local fallback fails the provider check. A transaction counts accepted messages within the rolling ten seconds before inserting a new message, across workers. The sixth returns 429. A separate attempt limit protects the classifier. Rules can miss abuse and block legitimate messages. A model outage degrades to the rules, so evaluate moderation quality before wider release.
 
 For Q&A the backend calculates facts from a committed score snapshot. The model can select one fact key or refuse. It cannot supply text or numbers to the answer. Unrecognized model output falls back to strict question patterns. Unsupported questions return a refusal. Top scorer spans both innings of the current game. Other unqualified counts use the current innings. A model can still select a wrong fact key, so tests cover question matching as well as number integrity.
 
