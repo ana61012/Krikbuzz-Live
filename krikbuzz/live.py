@@ -4,6 +4,7 @@ import logging
 import os
 from contextlib import suppress
 
+from anyio import CancelScope
 from fastapi import WebSocketDisconnect
 
 from .game import prediction_window
@@ -200,6 +201,8 @@ class Hub:
                     task.result()
         finally:
             self.peers.discard(q)
-            for task in tasks:
-                task.cancel()
-            await asyncio.gather(*tasks, return_exceptions=True)
+            # Finish both child tasks even if the ASGI scope closes during cleanup.
+            with CancelScope(shield=True):
+                for task in tasks:
+                    task.cancel()
+                await asyncio.gather(*tasks, return_exceptions=True)
